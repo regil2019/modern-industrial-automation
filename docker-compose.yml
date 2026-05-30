@@ -1,0 +1,110 @@
+services:
+  scada-server:
+    build:
+      context: .
+      dockerfile: apps/scada-server/Dockerfile
+    ports:
+      - "3001:3001"
+    depends_on:
+      - influxdb
+      - simulator
+      - mosquitto
+    networks:
+      - scada-network
+    environment:
+      - NODE_ENV=production
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=scada-token
+      - INFLUX_ORG=scada-org
+      - INFLUX_BUCKET=scada-bucket
+      - OPCUA_SERVER_HOST=simulator
+      - OPCUA_SERVER_PORT=4840
+      - MQTT_BROKER_URL=mqtt://mosquitto:1883
+      - MQTT_PLANT_ID=plant01
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0.18
+    container_name: mosquitto
+    ports:
+      - "1883:1883"    # MQTT
+      - "9001:9001"    # WebSocket
+    volumes:
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    networks:
+      - scada-network
+
+  simulator:
+    build:
+      context: .
+      dockerfile: apps/simulator/Dockerfile
+    ports:
+      - "4840:4840"
+    environment:
+      - NODE_ENV=production
+      - OPCUA_PORT=4840
+    networks:
+      - scada-network
+
+  hmi-web:
+    build:
+      context: .
+      dockerfile: apps/hmi-web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - INFLUX_URL=http://influxdb:8086
+      - INFLUX_TOKEN=scada-token
+      - INFLUX_ORG=scada-org
+      - INFLUX_BUCKET=scada-bucket
+    depends_on:
+      - scada-server
+      - influxdb
+    networks:
+      - scada-network
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=admin123
+      - DOCKER_INFLUXDB_INIT_ORG=scada-org
+      - DOCKER_INFLUXDB_INIT_BUCKET=scada-bucket
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=scada-token
+    networks:
+      - scada-network
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: grafana
+    ports:
+      - "3003:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/docker/grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+      - GF_USERS_ALLOW_SIGN_UP=false
+    depends_on:
+      - influxdb
+    networks:
+      - scada-network
+
+networks:
+  scada-network:
+    driver: bridge
+
+volumes:
+  influxdb_data:
+  grafana_data:
+  mosquitto_data:
+  mosquitto_logs:

@@ -1,0 +1,17 @@
+{
+  "name": "@scada/protocol",
+  "version": "1.0.0",
+  "description": "Industrial communication protocols (OPC UA, MQTT, etc.)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["scada", "protocol", "opcua", "mqtt"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "20.11.16"
+  }
+}

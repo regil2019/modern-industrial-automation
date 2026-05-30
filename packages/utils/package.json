@@ -1,0 +1,17 @@
+{
+  "name": "@scada/utils",
+  "version": "1.0.0",
+  "description": "Shared utility functions for SCADA system",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["scada", "utils"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "20.11.16"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@scada/ui-configs",
+  "version": "1.0.0",
+  "description": "Shared UI theme and configuration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["scada", "ui", "theme"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "20.11.16"
+  }
+}

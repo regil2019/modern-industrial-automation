@@ -1,0 +1,27 @@
+{
+  "name": "hmi-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@influxdata/influxdb-client": "^1.35.0",
+    "@scada/types": "workspace:*",
+    "@scada/ui-configs": "workspace:*",
+    "@scada/utils": "workspace:*",
+    "next": "14.1.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "recharts": "^3.8.1",
+    "socket.io-client": "^4.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.16",
+    "@types/react": "18.2.48",
+    "@types/react-dom": "18.2.18"
+  }
+}

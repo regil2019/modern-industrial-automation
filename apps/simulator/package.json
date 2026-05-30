@@ -1,0 +1,23 @@
+{
+  "name": "simulator",
+  "version": "1.0.0",
+  "description": "Industrial Process Simulator",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint \"src/**/*.ts\" --fix"
+  },
+  "dependencies": {
+    "@scada/types": "workspace:*",
+    "@scada/utils": "workspace:*",
+    "node-opcua": "^2.166.0",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.16",
+    "ts-node-dev": "^2.0.0"
+  }
+}

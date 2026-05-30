@@ -1,0 +1,39 @@
+{
+  "name": "scada-monorepo",
+  "version": "1.0.0",
+  "description": "Industrial SCADA System - Monorepo",
+  "private": true,
+  "scripts": {
+    "dev:hmi": "pnpm --filter hmi-web dev",
+    "dev:server": "pnpm --filter scada-server start:dev",
+    "dev:simulator": "pnpm --filter simulator dev",
+    "dev:all": "concurrently \"pnpm dev:hmi\" \"pnpm dev:server\" \"pnpm dev:simulator\"",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:ps": "docker compose ps",
+    "docker:logs:server": "docker compose logs -f --tail=100 scada-server",
+    "build:hmi": "pnpm --filter hmi-web build",
+    "build:server": "pnpm --filter scada-server build",
+    "build:simulator": "pnpm --filter simulator build",
+    "build:all": "pnpm -r build",
+    "start:hmi": "pnpm --filter hmi-web start",
+    "start:server": "pnpm --filter scada-server start:prod",
+    "start:simulator": "pnpm --filter simulator start",
+    "lint:all": "pnpm -r lint",
+    "clean:all": "rm -rf node_modules apps/*/node_modules packages/*/node_modules"
+  },
+  "keywords": ["scada", "industrial", "automation"],
+  "author": "regil",
+  "license": "MIT",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.42.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-config-next": "14.1.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.3.3"
+  }
+}
